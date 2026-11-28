@@ -16,6 +16,22 @@ data refreshes use date-based entries.
 
 ---
 
+## [2026-11-28] — first refresh after release, and a DOI
+
+### Added
+- A DOI: [10.5281/zenodo.24405345](https://doi.org/10.5281/zenodo.24405345),
+  the concept DOI, always resolving to the newest version. Recorded in
+  `CITATION.cff` and in both mirror cards.
+
+### Changed
+- 1,654,539 rows, period 2026-09-18 to 2026-11-28, 2.4 MB of Parquet.
+- Averages recomputed: occupancy 44.5%, the daily peak now falls at 20:00
+  rather than 19:00 Melbourne time, exactly zero in 17.4% of rows.
+- `refresh.sh` pulls before exporting, so a commit made off the server no
+  longer breaks the Monday cron.
+
+---
+
 ## [1.0.0] — 2026-11-19
 
 First release.

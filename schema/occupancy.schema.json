@@ -28,7 +28,7 @@
       "type": "number",
       "minimum": 0,
       "maximum": 100,
-      "description": "Percent of the zone's bays occupied. Computed by the collector as the share of occupied sensors; the city does not publish a rate. Stays within 0-100 across all 1,413,875 rows. Exactly 0 in 17.5% of rows and exactly 100 in 9.7%: the median zone has 7 bays, so both ends are hit often."
+      "description": "Percent of the zone's bays occupied. Computed by the collector as the share of occupied sensors; the city does not publish a rate. Stays within 0-100 across all 1,654,539 rows. Exactly 0 in 17.4% of rows and exactly 100 in 9.7%: the median zone has 7 bays, so both ends are hit often."
     }
   }
 }

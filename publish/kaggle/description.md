@@ -1,7 +1,7 @@
 # Melbourne Parking Occupancy
 
-**1.41 million** half-hourly occupancy observations for **536 kerbside parking
-zones** in Melbourne, 18 September to 19 November 2026.
+**1.65 million** half-hourly occupancy observations for **536 kerbside parking
+zones** in Melbourne, 18 September to 28 November 2026.
 
 ## Why this exists
 
@@ -19,7 +19,7 @@ comes straight from the city.
 
 | file | what is in it | rows |
 |---|---|---|
-| `occupancy.parquet` | one row per zone per half-hour slot | 1,413,875 |
+| `occupancy.parquet` | one row per zone per half-hour slot | 1,654,539 |
 | `parking_zones.parquet` | name, street, coordinates, bay count per zone | 536 |
 
 **occupancy**: `time` (UTC, start of the slot), `parking_id` (joins to
@@ -70,7 +70,7 @@ value while the row is from the day it was collected. Filter with
 `free_spaces <= bays` if an exact denominator matters.
 
 **2. Nothing is negative and nothing is out of range.** `occupancy_rate` stays
-within 0-100 across all 1.41 million rows.
+within 0-100 across all 1.65 million rows.
 
 **3. Slot boundaries are exact after 2026-11-12, approximate before.** Earlier
 rows carry the moment of collection and drift a few seconds inside the slot.
@@ -78,8 +78,8 @@ Floor to 30 minutes if you need an exact grid.
 
 ## Shape of the data
 
-Occupancy averages 44.4% and swings from 32% at 04:00 to 56% at 19:00
-Melbourne time. Exactly zero appears in 17.5% of rows and exactly 100% in
+Occupancy averages 44.5% and swings from 32% at 04:00 to 56% at 20:00
+Melbourne time. Exactly zero appears in 17.4% of rows and exactly 100% in
 9.7%: small zones hit both ends often, so treat the target as bounded rather
 than Gaussian.
 
@@ -97,7 +97,7 @@ Derived from City of Melbourne, On-street Parking Bay Sensors (CC BY 4.0).
 ```
 
 The DOI follows the newest version. For a reproducible snapshot cite the version
-DOI: 20 November 2026 is 10.5281/zenodo.24405346.
+DOI: 28 November 2026 is 10.5281/zenodo.24635693.
 
 ## Related
 

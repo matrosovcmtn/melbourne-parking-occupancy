@@ -2,7 +2,7 @@
 
 > Open dataset of 30-minute on-street parking occupancy for 536 kerbside zones in Melbourne, Australia.
 
-**1.41 million** half-hourly observations · **536 zones** covering 5,804 bays · 18 Sep – 19 Nov 2026 · 1.9 MB of Parquet
+**1.65 million** half-hourly observations · **536 zones** covering 5,804 bays · 18 Sep – 28 Nov 2026 · 2.4 MB of Parquet
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24405345.svg)](https://doi.org/10.5281/zenodo.24405345)
 [![License: CC BY 4.0](https://img.shields.io/badge/Data%20License-CC%20BY%204.0-lightgrey.svg)](DATA_LICENSE)
@@ -27,8 +27,8 @@ If you need history, there was nowhere to get it until now.
 
 | file | what is in it | rows | size |
 |---|---|---|---|
-| `data/occupancy_YYYY-MM.parquet` | one row per zone per half-hour slot | 1,413,875 | 1.8 MB |
-| `data/parking_zones.parquet` | static metadata: name, street, coordinates, capacity | 536 | 31 KB |
+| `data/occupancy_YYYY-MM.parquet` | one row per zone per half-hour slot | 1,654,539 | 2.4 MB |
+| `data/parking_zones.parquet` | static metadata: name, street, coordinates, capacity | 536 | 23 KB |
 
 ```python
 import pandas as pd, glob
@@ -101,7 +101,7 @@ while the row is from the day it was collected. Filter with
 `free_spaces <= bays` if an exact denominator matters.
 
 **2. Nothing is negative and nothing is out of range.** `occupancy_rate` stays
-within 0–100 across all 1.41 million rows. Melbourne's feed is markedly cleaner
+within 0–100 across all 1.65 million rows. Melbourne's feed is markedly cleaner
 than the Moscow one in the [sibling dataset](https://github.com/matrosovcmtn/moscow-parking-occupancy),
 where the same collector produces 19,785 negative values from a different
 upstream quirk.
@@ -112,8 +112,8 @@ slot. Floor to 30 minutes if you need an exact grid: `occ.time.dt.floor("30min")
 
 ## Shape of the data
 
-Occupancy averages 44.4% across the period and swings from 32% at 04:00 to 56%
-at 19:00 Melbourne time. Exactly zero occupancy appears in 17.5% of rows and
+Occupancy averages 44.5% across the period and swings from 32% at 04:00 to 56%
+at 20:00 Melbourne time. Exactly zero occupancy appears in 17.4% of rows and
 exactly 100% in 9.7%: small zones hit both ends often, so treat the target as
 bounded rather than Gaussian.
 
@@ -156,7 +156,7 @@ Derived from City of Melbourne, On-street Parking Bay Sensors (CC BY 4.0).
 ```
 
 That DOI follows the newest version. For a reproducible snapshot cite the version
-DOI: the release of 20 November 2026 is [`10.5281/zenodo.24405346`](https://doi.org/10.5281/zenodo.24405346).
+DOI: the release of 28 November 2026 is [`10.5281/zenodo.24635693`](https://doi.org/10.5281/zenodo.24635693).
 
 ## Related
 

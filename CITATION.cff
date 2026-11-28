@@ -3,7 +3,7 @@ message: "If you use this dataset, please cite it as below."
 type: dataset
 title: "Melbourne Parking Occupancy Dataset"
 abstract: >-
-  1.41 million half-hourly occupancy observations for 536 kerbside parking zones in Melbourne, Australia, from 18 September 2026. The City of Melbourne publishes the current status of 6,324 in-ground bay sensors and no history at all; this dataset is the missing time axis. Derived from City of Melbourne On-street Parking Bay Sensors, licensed CC BY 4.0.
+  1.65 million half-hourly occupancy observations for 536 kerbside parking zones in Melbourne, Australia, from 18 September 2026. The City of Melbourne publishes the current status of 6,324 in-ground bay sensors and no history at all; this dataset is the missing time axis. Derived from City of Melbourne On-street Parking Bay Sensors, licensed CC BY 4.0.
 authors:
   - family-names: Matrosov
     given-names: Danil
@@ -15,8 +15,8 @@ identifiers:
     value: "10.5281/zenodo.24405345"
     description: Concept DOI, always resolves to the newest version
   - type: doi
-    value: "10.5281/zenodo.24405346"
-    description: Version DOI of the 2026-11-20 release
+    value: "10.5281/zenodo.24635693"
+    description: Version DOI of the 2026-11-28 release
 repository-code: "https://github.com/matrosovcmtn/melbourne-parking-occupancy"
 url: "https://github.com/matrosovcmtn/melbourne-parking-occupancy"
 keywords:
@@ -28,5 +28,5 @@ keywords:
   - open data
   - Melbourne
   - kerbside sensors
-date-released: 2026-11-20
-version: "2026-11-19"
+date-released: 2026-11-28
+version: "2026-11-28"
