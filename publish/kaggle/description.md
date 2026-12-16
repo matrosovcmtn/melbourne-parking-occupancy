@@ -105,3 +105,10 @@ DOI: 28 November 2026 is 10.5281/zenodo.24635693.
 same collector, 5.17 million rows since March 2025, 213 municipal car parks.
 The two differ in kind, not only in city: Moscow publishes car parks with a
 declared capacity, Melbourne publishes individual kerbside sensors.
+
+## Share how you use this dataset
+
+[**Расскажите, как используете данные**](https://github.com/matrosovcmtn/melbourne-parking-occupancy/issues/new?template=dataset-usage.yml) · [Share how you use the data](https://github.com/matrosovcmtn/melbourne-parking-occupancy/issues/new?template=dataset-usage.yml)
+
+Sharing is voluntary. You can describe a project or give feedback in a public
+GitHub issue. Please omit private information.
