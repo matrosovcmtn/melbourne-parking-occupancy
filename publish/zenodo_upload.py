@@ -29,6 +29,7 @@ import glob
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 
@@ -56,8 +57,15 @@ def check(resp, what: str, ok=(200, 201, 202)):
     return resp.json() if resp.content else {}
 
 
-def count_rows() -> int:
-    """Строк занятости во всех файлах data/occupancy_*.parquet рабочего дерева."""
+def describe_data() -> dict:
+    """Числа для описания, посчитанные по тем же файлам, что уходят в эту версию.
+
+    Здесь подставляется только счёт наблюдений: остальные числа описания
+    (536 зон, медиана в 7 мест, 69 зон с одним-двумя местами, 86 зон с нулевой
+    вариативностью) на срезах 7 и 14 декабря 2026 года совпадают, потому что
+    состав зон городом не пересматривался. Если он изменится, их тоже надо
+    будет считать отсюда.
+    """
     try:
         import pyarrow.parquet as pq
     except ImportError:
@@ -65,12 +73,8 @@ def count_rows() -> int:
     files = sorted(glob.glob(str(REPO / "data" / "occupancy_*.parquet")))
     if not files:
         die("не из чего считать строки: нет data/occupancy_*.parquet")
-    return sum(pq.ParquetFile(f).metadata.num_rows for f in files)
-
-
-def human_rows(n: int) -> str:
-    """2 046 354 -> "2.05 million"; описание говорит порядок, а не точный счёт."""
-    return f"{n / 1e6:.2f} million"
+    rows = sum(pq.ParquetFile(f).metadata.num_rows for f in files)
+    return {"OCCUPANCY_ROWS": f"{rows / 1e6:.2f} million"}
 
 
 def md5(path: str) -> str:
@@ -123,12 +127,13 @@ def main() -> int:
     # deposits a particular snapshot rather than simply the newest data.
     if os.environ.get("ZENODO_VERSION"):
         meta["version"] = os.environ["ZENODO_VERSION"]
-    # Архив обновляется еженедельно, поэтому число наблюдений в описании нельзя
-    # держать руками: оно устаревает к следующему понедельнику. Описание несёт
-    # подстановку, а счёт берётся из тех самых файлов, что уходят в эту версию.
-    if "{OCCUPANCY_ROWS}" in meta.get("description", ""):
-        meta["description"] = meta["description"].replace(
-            "{OCCUPANCY_ROWS}", human_rows(count_rows()))
+    # Подстановки в описании заполняются из самих данных, см. describe_data.
+    if re.search(r"\{[A-Z_]+\}", meta.get("description", "")):
+        for key, value in describe_data().items():
+            meta["description"] = meta["description"].replace("{" + key + "}", value)
+        left = re.findall(r"\{[A-Z_]+\}", meta["description"])
+        if left:
+            die(f"в описании остались нераскрытые подстановки: {sorted(set(left))}")
 
     # Публикация черновика, собранного прошлым запуском с ZENODO_DRAFT=1.
     if os.environ.get("ZENODO_PUBLISH_DRAFT") == "1":
